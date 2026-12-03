@@ -10,22 +10,19 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v2
 
-      - name: Install composer and dependencies
-        uses: php-actions/composer@v6
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.0
+
+      - name: Check PHP Version
+        run: php -v
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
 
       - name: PHPUnit Tests
-        uses: php-actions/phpunit@v3
-        env:
-          XDEBUG_MODE: coverage
-        with:
-          bootstrap: vendor/autoload.php
-          configuration: phpunit.xml.dist
-          php_extensions: xdebug simplexml
-          args: tests --coverage-clover ./coverage.xml
+        run: vendor/bin/phpunit --coverage-clover coverage.xml .
 
       - name: Upload to Codecov
-        uses: codecov/codecov-action@v2
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage.xml
-          verbose: true
+        uses: codecov/codecov-action@v3
