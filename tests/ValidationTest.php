@@ -24,17 +24,16 @@ class ValidationTest extends SlimTestCase
   ): void {
     $this->setExpectedValues($expectedValidators, $expectedHasErrors, $expectedTranslator, $expectedErrors);
 
-    $url = '/'.$this->testIndex;
+    $url = '/' . $this->testIndex;
     $urlParams = ["username" => 'davidepastore',
                   "age" => 89,
                   "optional" => 'value'];
-    $requestUrl = sprintf($url.'?%s', http_build_query($urlParams));
+    $requestUrl = sprintf($url . '?%s', http_build_query($urlParams));
     $createRequest = 'createEmptyRequest';
     $method = "POST";
     if ($requestType === 'GET') {
       $method = "GET";
-    }
-    elseif ($requestType === 'JSON') {
+    } elseif ($requestType === 'JSON') {
       $createRequest = 'createJsonRequest';
     } elseif ($requestType === 'XML') {
       $createRequest = 'createXMLRequest';
@@ -49,7 +48,8 @@ class ValidationTest extends SlimTestCase
       $mv = new Validation($expectedValidators, $expectedTranslator, $options);
     }
 
-    $this->app->map([$method], $url, [SlimTestCase::class, ':createAppResponse'])->add($mv);
+    $this->app->map([$method], $url, [SlimTestCase::class,
+                                      ':createAppResponse'])->add($mv);
 
     $request = $this->$createRequest($method, $requestUrl, $body);
     $response = $this->app->handle($request);
@@ -473,7 +473,7 @@ class ValidationTest extends SlimTestCase
     $newAgeValidator = v::numericVal()->positive()->between(1, 20);
     $newValidators = [
       'username' => $newUsernameValidator,
-      'age'      => $newAgeValidator,
+      'age' => $newAgeValidator,
     ];
     $mw->setValidators($newValidators);
 
@@ -487,11 +487,12 @@ class ValidationTest extends SlimTestCase
     ];
     $this->setExpectedValues($newValidators, true, null, $expectedErrors);
 
-    $this->app->get('/foo', [SlimTestCase::class, ':createAppResponse'])->add($mw);
+    $this->app->get('/foo', [SlimTestCase::class,
+                             ':createAppResponse'])->add($mw);
 
     $params = [
       'username' => 'davidepastore',
-      'age'      => 89,
+      'age' => 89,
     ];
 
     $url = sprintf('/foo?%s', http_build_query($params));
@@ -536,7 +537,8 @@ class ValidationTest extends SlimTestCase
 
     $this->setExpectedValues($expectedValidators, true, $newTranslator, $expectedErrors);
 
-    $this->app->post('/translator', [SlimTestCase::class, ':createAppResponse'])->add($mw);
+    $this->app->post('/translator', [SlimTestCase::class,
+                                     ':createAppResponse'])->add($mw);
 
     $data = [
       'username' => 'davidepastore',
@@ -557,15 +559,16 @@ class ValidationTest extends SlimTestCase
 
     $urlPath = $url = [$this->testIndex];
     foreach ($attributes as $name => $value) {
-      $urlPath[] .= '{'.$name.'}';
+      $urlPath[] .= '{' . $name . '}';
       $url[] = $value;
     }
 
     $this->setExpectedValues($expectedValidators, $expectedHasErrors, null, $expectedErrors);
 
-    $this->app->get('/' . join('/', $urlPath), [SlimTestCase::class, ':createAppResponse'])->add($mw);
+    $this->app->get('/' . join('/', $urlPath), [SlimTestCase::class,
+                                                ':createAppResponse'])->add($mw);
 
-    $request = $this->createRequest('GET', '/'.join('/', $url));
+    $request = $this->createRequest('GET', '/' . join('/', $url));
     $response = $this->app->handle($request);
     $this->assertEquals(200, $response->getStatusCode());
   }
@@ -608,7 +611,8 @@ class ValidationTest extends SlimTestCase
 
     $this->setExpectedValues($expectedValidators, $expectedHasErrors, null, $expectedErrors);
 
-    $this->app->post('/file', [SlimTestCase::class, ':createAppResponse'])->add($mv);
+    $this->app->post('/file', [SlimTestCase::class,
+                               ':createAppResponse'])->add($mv);
 
     $request = $this->createFileRequest('POST', '/file', $data);
     $response = $this->app->handle($request);

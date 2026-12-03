@@ -1,7 +1,7 @@
 preset: psr2
 risky: false
 tab-width: 2
-version: 7.4
+version: 8.0
 disabled:
   - psr2_braces
 

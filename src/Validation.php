@@ -18,15 +18,11 @@ class Validation
 {
   /**
    * Validators.
-   *
-   * @var array
    */
   protected array $validators = [];
 
   /**
    * Options.
-   *
-   * @var array
    */
   protected array $options = [];
 
@@ -39,47 +35,33 @@ class Validation
 
   /**
    * Errors from the validation.
-   *
-   * @var array
    */
   protected array $errors = [];
 
   /**
    * The 'errors' attribute name.
-   *
-   * @var string
    */
   protected string $errors_name = 'errors';
 
   /**
    * The 'has_error' attribute name.
-   *
-   * @var string
    */
   protected string $has_errors_name = 'has_errors';
 
   /**
    * The 'validators' attribute name.
-   *
-   * @var string
    */
   protected string $validators_name = 'validators';
 
   /**
    * The 'translator' attribute name.
-   *
-   * @var string
    */
   protected string $translator_name = 'translator';
 
   /**
    * Create new Validator service provider.
-   *
-   * @param null|array|ArrayAccess $validators
-   * @param callable|null $translator
-   * @param array $options
    */
-  public function __construct($validators = null, callable $translator = null, array $options = []) {
+  public function __construct(ArrayAccess|array|null $validators = null, ?callable $translator = null, array $options = []) {
     // Set the validators
     if (is_array($validators) || $validators instanceof ArrayAccess) {
       $this->validators = $validators;
@@ -162,7 +144,7 @@ class Validation
    *
    * @return array|void The nested parameter value by the given params and tree of keys.
    */
-  private function getNestedParam($params = [], $keys = []) {
+  private function getNestedParam(mixed $params = [], mixed $keys = []) {
     if (empty($keys)) {
       return $params;
     }
@@ -185,14 +167,12 @@ class Validation
    *
    * @return bool Returns true if the given $params parameter is array like.
    */
-  private function isArrayLike($params): bool {
+  private function isArrayLike(mixed $params): bool {
     return is_array($params) || $params instanceof SimpleXMLElement;
   }
 
   /**
    * Check if there are any errors.
-   *
-   * @return bool
    */
   public function hasErrors(): bool {
     return !empty($this->errors);
@@ -228,7 +208,7 @@ class Validation
   /**
    * Get translator.
    *
-   * @return callable The translator.
+   * @return null|callable The translator.
    */
   public function getTranslator(): ?callable {
     return $this->translator;
@@ -282,6 +262,6 @@ class Validation
    */
   private function retrieveBodyParams(ServerRequestInterface $request): array {
     $params = $request->getParsedBody();
-    return (array) $params;
+    return (array)$params;
   }
 }

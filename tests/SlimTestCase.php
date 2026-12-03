@@ -40,9 +40,8 @@ class SlimTestCase extends TestCase
   }
 
   /**
-   * @throws Exception
-   *
    * @return App
+   * @throws Exception
    */
   private function getAppInstance(): App {
     $containerBuilder = new ContainerBuilder();
@@ -58,11 +57,11 @@ class SlimTestCase extends TestCase
     return (new ServerRequestFactory())->createServerRequest($method, $uri, $serverParams);
   }
 
-  final protected function createEmptyRequest(string $method, $uri, array $data = null): ServerRequestInterface {
+  final protected function createEmptyRequest(string $method, $uri, ?array $data = null): ServerRequestInterface {
     return $this->createRequest($method, $uri);
   }
 
-  final protected function createJsonRequest(string $method, $uri, array $data = null): ServerRequestInterface {
+  final protected function createJsonRequest(string $method, $uri, ?array $data = null): ServerRequestInterface {
     $request = $this->createRequest($method, $uri);
     if ($data !== null) {
       $request = $request->withParsedBody($data);
@@ -70,7 +69,7 @@ class SlimTestCase extends TestCase
     return $request->withHeader('Content-Type', 'application/json;charset=utf8');
   }
 
-  final protected function createFileRequest(string $method, $uri, array $data = null): ServerRequestInterface {
+  final protected function createFileRequest(string $method, $uri, ?array $data = null): ServerRequestInterface {
     $request = $this->createRequest($method, $uri);
     $fileData = [];
     $otherData = [];
@@ -125,9 +124,9 @@ class SlimTestCase extends TestCase
     self::$expectedErrors = $expectedErrors;
   }
 
-  final private function isBase64(string $file): bool {
+  private function isBase64(string $file): bool {
     $decoded = base64_decode($file, true);
-    if ($decoded !== false){
+    if ($decoded !== false) {
       if (base64_encode($decoded) === $file) {
         return true;
       }
@@ -136,7 +135,7 @@ class SlimTestCase extends TestCase
     return false;
   }
 
-  final private function createFileResource(string $file) {
+  private function createFileResource(string $file) {
     $encodedFile = base64_decode($file);
     $stream = fopen('php://temp', 'r+');
     fwrite($stream, $encodedFile);

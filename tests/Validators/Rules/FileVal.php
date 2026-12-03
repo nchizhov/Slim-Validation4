@@ -3,9 +3,10 @@
 namespace Inok\Slim\Validation\Tests\Validators\Rules;
 
 use Psr\Http\Message\UploadedFileInterface;
-use Respect\Validation\Rules\AbstractRule;
+use Respect\Validation\Rules\Core\Simple;
 
-class FileVal extends AbstractRule {
+class FileVal extends Simple
+{
   private ?int $size;
   private ?array $mediaTypes;
   private UploadedFileInterface $file;
@@ -15,7 +16,7 @@ class FileVal extends AbstractRule {
     $this->mediaTypes = $mediaTypes;
   }
 
-  public function validate($input): bool {
+  public function isValid(mixed $input): bool {
     if (!($input instanceof UploadedFileInterface)) {
       return false;
     }
